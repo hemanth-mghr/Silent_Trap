@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand" onclick="showHome()">
+                <div class="brand-logo">NB</div>
+                <div class="brand-text">
+                    <span class="brand-name">NATIONAL BANK</span>
+                    <span class="brand-tagline">TRUST • STABILITY • SECURITY</span>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#services" onclick="showHome()">Personal Banking</a>
+                <a href="#wealth" onclick="showHome()">Wealth & Loans</a>
+                <a href="#security" onclick="showHome()">Security Standards</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="navLoginBtn" class="btn btn-outline" onclick="openModal('loginModal')">Client Login</button>
+                <button id="navLogoutBtn" class="btn btn-danger hidden" onclick="logoutUser()">Sign Out</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="honeypot-container" aria-hidden="true">
+        <a id="honeypot-link" href="/admin-portal/db-backup-v2" tabindex="-1">Internal Admin & Swift Gateway</a>
+    </div>
+
+    <main id="landingView">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge">FDIC & RBI REGULATED INSTITUTION • 256-BIT ENCRYPTED</div>
+                <h1>Banking Built on Enduring Financial Strength.</h1>
+                <p>
+                    For over six decades, National Bank has safeguarded institutional capital and personal wealth with zero-compromise security, transparent yields, and instant digital clearing.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-lg" onclick="openModal('registerModal')">Create New Account</button>
+                    <button class="btn btn-secondary btn-lg" onclick="openModal('loginModal')">Access Online Banking</button>
+                </div>
+
+                <div class="trust-metrics">
+                    <div class="metric">
+                        <strong>₹4.8 Lakh Cr+</strong>
+                        <span>Assets Under Management</span>
+                    </div>
+                    <div class="metric">
+                        <strong>99.998%</strong>
+                        <span>Core Ledger Uptime</span>
+                    </div>
+                    <div class="metric">
+                        <strong>0%</strong>
+                        <span>Hidden Maintenance Fees</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card-preview">
+                <div class="bank-card-visual">
+                    <div class="card-top">
+                        <span>NATIONAL BANK PLATINUM</span>
+                        <span class="chip"></span>
+                    </div>
+                    <div class="card-number">4532  ••••  ••••  8891</div>
+                    <div class="card-bottom">
+                        <div>
+                            <small>CARDHOLDER</small>
+                            <div>PRIVILEGE CLIENT</div>
+                        </div>
+                        <div>
+                            <small>VALID THRU</small>
+                            <div>12/31</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rate-box">
+                    <h4>Current Institutional Rates</h4>
+                    <ul>
+                        <li><span>Savings Yield (APY)</span> <strong>6.25%</strong></li>
+                        <li><span>Fixed Deposit (1 Yr)</span> <strong>7.40%</strong></li>
+                        <li><span>Prime Home Loan</span> <strong>8.35%</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="features-section">
+            <div class="section-header">
+                <h2>Why Millions Trust National Bank</h2>
+                <p>Engineered for institutional reliability and effortless everyday wealth management.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">01</div>
+                    <h3>Real-Time MySQL Ledger</h3>
+                    <p>Every deposit, transfer, and balance update is atomically committed to our MySQL relational ledger with instant auditability.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">02</div>
+                    <h3>Active Intrusion Defense</h3>
+                    <p>Continuous behavioral telemetry and deceptive perimeter traps neutralize automated threats before they reach customer accounts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">03</div>
+                    <h3>Instant Account Provisioning</h3>
+                    <p>Open a verified savings or checking account in under 60 seconds with automated unique account number generation.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section id="dashboardView" class="dashboard-container hidden">
+        <div class="dashboard-header">
+            <div>
+                <span class="status-pill">● VERIFIED SESSION</span>
+                <h2 id="welcomeHeading">Welcome back, Client</h2>
+                <p class="subtitle">National Bank Private Ledger Overview (MySQL)</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="toggleSqlInspector()">Inspect MySQL Schema</button>
+            </div>
+        </div>
+
+        <div class="account-grid">
+            <div class="dash-card balance-card">
+                <span class="card-label">AVAILABLE BALANCE</span>
+                <h1 id="dashBalance">₹0.00</h1>
+                <span class="card-note">Cleared & Ready for Immediate Transfer</span>
+            </div>
+
+            <div class="dash-card">
+                <span class="card-label">UNIQUE ACCOUNT NUMBER</span>
+                <h3 id="dashAccNum" class="mono">NB-0000000000</h3>
+                <span class="card-note">IFSC: NATB0001042 • Primary Branch</span>
+            </div>
+
+            <div class="dash-card">
+                <span class="card-label">ACCOUNT HOLDER DETAILS</span>
+                <p><strong>Name:</strong> <span id="dashName">-</span></p>
+                <p><strong>Registered Age:</strong> <span id="dashAge">-</span> Years</p>
+                <p><strong>Account Status:</strong> Active (Tier-1)</p>
+            </div>
+        </div>
+
+        <div class="transaction-panel">
+            <h3>Quick Ledger Operations</h3>
+            <div class="tx-controls">
+                <input type="number" id="txAmount" placeholder="Enter amount (₹)" min="1">
+                <button class="btn btn-primary" onclick="processTransaction('deposit')">Deposit Funds</button>
+                <button class="btn btn-secondary" onclick="processTransaction('withdraw')">Withdraw Funds</button>
+            </div>
+            <p id="txMessage" class="feedback-msg"></p>
+        </div>
+
+        <div id="sqlInspector" class="sql-panel hidden">
+            <div class="sql-header">
+                <h3>Live MySQL Database Inspector (<code>accounts</code> table)</h3>
+                <span class="badge">Auto-Generated Columns Included</span>
+            </div>
+            <div class="table-wrapper">
+                <table id="sqlTable">
+                    <thead id="sqlTableHead"></thead>
+                    <tbody id="sqlTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div id="loginModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Client Portal Login</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginName">Account Holder Name</label>
+                    <input type="text" id="loginName" required placeholder="Enter your registered name">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <p id="loginError" class="error-text"></p>
+                <button type="submit" class="btn btn-primary btn-block">Authenticate & View Details</button>
+            </form>
+            <div class="modal-footer">
+                <span>New to National Bank?</span>
+                <a href="#" onclick="switchModal('loginModal', 'registerModal')">Create an Account</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Open National Bank Account</h3>
+                <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form id="registerForm" onsubmit="handleCreateAccount(event)">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" required placeholder="e.g., Arjun Sharma">
+                </div>
+                <div class="form-group">
+                    <label for="regAge">Age (Minimum 18)</label>
+                    <input type="number" id="regAge" min="18" max="120" required placeholder="e.g., 24">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Create Password</label>
+                    <input type="password" id="regPassword" required placeholder="Choose a strong password">
+                </div>
+                <div class="form-group">
+                    <label for="regAmount">Initial Deposit Amount (₹)</label>
+                    <input type="number" id="regAmount" min="500" step="0.01" required placeholder="Minimum ₹500">
+                </div>
+                <p id="regError" class="error-text"></p>
+                <button type="submit" class="btn btn-primary btn-block">Generate Account & Save to MySQL</button>
+            </form>
+            <div class="modal-footer">
+                <span>Already have an account?</span>
+                <a href="#" onclick="switchModal('registerModal', 'loginModal')">Sign In Here</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 National Bank Corporation. All Rights Reserved. Member FDIC & Deposit Insurance Corp.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
